@@ -4,7 +4,6 @@ using System.IO;
 using System.Net;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -13,7 +12,6 @@ namespace NetworkAnalyzer
     public partial class MainWindow : Window
     {
         private List<NetworkInterface> interfaces = new List<NetworkInterface>();
-        private List<string> history = new List<string>();
 
         public MainWindow()
         {
@@ -52,19 +50,19 @@ namespace NetworkAnalyzer
                 if (addr.Address.AddressFamily == AddressFamily.InterNetwork)
                 {
                     info += $"IP: {addr.Address}\n";
-                    info += $"Маска: {addr.IPv4Mask}\n\n";
+                    info += $"Маска: {addr.IPv4Mask}\n";
+                    info += $"Тип IP: {GetIpType(addr.Address)}\n\n";
                 }
             }
 
             InfoBox.Text = info;
         }
 
-        private async void AnalyzeUrl_Click(object sender, RoutedEventArgs e)
+        private void AnalyzeUrl_Click(object sender, RoutedEventArgs e)
         {
             try
             {
                 Uri uri = new Uri(UrlInput.Text);
-                history.Add(uri.ToString());
 
                 HistoryList.Items.Add(uri.ToString());
 
@@ -101,13 +99,9 @@ namespace NetworkAnalyzer
                 var reply = await ping.SendPingAsync(uri.Host);
 
                 if (reply.Status == IPStatus.Success)
-                {
                     InfoBox.Text += $"\n\nPing: {reply.RoundtripTime} ms";
-                }
                 else
-                {
                     InfoBox.Text += "\n\nPing failed";
-                }
             }
             catch
             {
@@ -119,16 +113,28 @@ namespace NetworkAnalyzer
         {
             try
             {
-                string path = "result.txt";
-
-                File.WriteAllText(path, InfoBox.Text);
-
+                File.WriteAllText("result.txt", InfoBox.Text);
                 MessageBox.Show("Сохранено в result.txt");
             }
             catch
             {
                 MessageBox.Show("Ошибка сохранения");
             }
+        }
+
+        private string GetIpType(IPAddress ip)
+        {
+            if (IPAddress.IsLoopback(ip))
+                return "Loopback";
+
+            byte[] b = ip.GetAddressBytes();
+
+            if (b[0] == 10 ||
+               (b[0] == 172 && b[1] >= 16 && b[1] <= 31) ||
+               (b[0] == 192 && b[1] == 168))
+                return "Локальный";
+
+            return "Публичный";
         }
     }
 }

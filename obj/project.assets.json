@@ -13,11 +13,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "c:\\Users\\user\\Documents\\WPF App (.NET)\\NetworkAnalyzer.csproj",
+      "projectUniqueName": "C:\\Users\\user\\Documents\\WPF App (.NET)\\NetworkAnalyzer.csproj",
       "projectName": "NetworkAnalyzer",
-      "projectPath": "c:\\Users\\user\\Documents\\WPF App (.NET)\\NetworkAnalyzer.csproj",
+      "projectPath": "C:\\Users\\user\\Documents\\WPF App (.NET)\\NetworkAnalyzer.csproj",
       "packagesPath": "C:\\Users\\user\\.nuget\\packages\\",
-      "outputPath": "c:\\Users\\user\\Documents\\WPF App (.NET)\\obj\\",
+      "outputPath": "C:\\Users\\user\\Documents\\WPF App (.NET)\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\user\\AppData\\Roaming\\NuGet\\NuGet.Config"
